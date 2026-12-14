@@ -229,11 +229,11 @@ size = 'large';
         function refreshPrice() { var el = document.getElementById('candleSize'); if (el) updateLivePrice(el.value); }
         var FAMODE = function() { return currentLang === "FA"; };
         function setPayMsg(t) { var el = document.getElementById('payMsg'); if (el) el.innerText = t || ''; }
-                       function applyPromoCodeInline(code) {
+                               function applyPromoCodeInline(code) {
             clearTimeout(promoTimer); activeDiscountPct = 0; activeMaxDays = null; setPromoStatus('', true); refreshPrice();
             var c = code.trim();
             if (c === '1234') {
-                activeDiscountPct = 100; // برای تست رایگان شدن، روی 100 قرار گرفت (می‌توانید 50 بگذارید)
+                activeDiscountPct = 100;
                 refreshPrice();
                 promoNote();
                 return;
