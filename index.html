@@ -199,7 +199,7 @@
 size = 'large';
             var card = document.createElement('div'); card.className = 'candle-card'; card.id = id;
             if (sample) card.setAttribute('data-days', when); else { card.setAttribute('data-expires', String(when)); if (total) card.setAttribute('data-total', String(total)); }
-            card.innerHTML = '<div class="candle-container ' + size + '-candle' + (flower ? ' has-flowers' : '') + '"><div class="candle-glow"></div><div class="flame">' + CANDLE_FLAME + '</div><div class="c-wick"></div><div class="c-top"></div><div class="candle-wax"></div>' + (flower ? '<div class="candle-flowers"><img src="/rose-' + flower + '.webp" alt="" loading="lazy"></div>' : '') + '</div><div class="name-tag"></div><div class="timer-tag"></div>';
+            card.innerHTML = '<div class="candle-container ' + size + '-candle' + (flower ? ' has-flowers' : '') + '"><div class="candle-glow"></div><div class="flame">' + CANDLE_FLAME + '</div><div class="c-wick"></div><div class="c-top"></div><div class="candle-wax"></div>' + (flower ? '<div class="candle-flowers"><img src="rose-' + flower + '.webp" alt="" loading="lazy"></div>' : '') + '</div><div class="name-tag"></div><div class="timer-tag"></div>';
             var fl = card.querySelector('.flame'); fl.style.animationDuration = (0.7 + Math.random() * 0.6).toFixed(2) + 's'; fl.style.animationDelay = (-Math.random()).toFixed(2) + 's';
             card.querySelector('.name-tag').textContent = name;
             card.querySelector('.timer-tag').textContent = candleTimerText(card);
