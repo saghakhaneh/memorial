@@ -42,10 +42,10 @@
         .cta-btn:hover { transform: scale(1.03); }
         .lang-switch-btn { background-color: transparent; border: 2px solid var(--gold); color: var(--gold); padding: 8px 20px; font-size: 1rem; font-weight: bold; border-radius: 20px; cursor: pointer; min-width: 65px; }
         
-        .audio-container { display: flex; align-items: center; max-width: 100%; background-color: #071222; border: 2px solid var(--gold); border-radius: 25px; padding: 4px 15px; gap: 10px; }
-        .audio-select { min-width: 0; background: transparent; border: none; color: #fff; font-size: 0.95rem; font-weight: bold; outline: none; cursor: pointer; }
+        .audio-container { display: flex; align-items: center; background-color: #071222; border: 2px solid var(--gold); border-radius: 25px; padding: 4px 15px; gap: 10px; }
+        .audio-select { background: transparent; border: none; color: #fff; font-size: 0.95rem; font-weight: bold; outline: none; cursor: pointer; }
         .audio-select option { background-color: #071222; color: #fff; }
-        .audio-btn { background: none; border: none; color: var(--gold); font-size: 1.2rem; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+        .audio-btn { background: none; border: none; color: var(--gold); font-size: 1.2rem; cursor: pointer; }
         
         .widget-panel { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 25px; gap: 15px; user-select: none; z-index: 15; position: relative; }
         .clock-widget, .calendar-widget { background: linear-gradient(145deg, #071424, #020712); border: 2px solid var(--gold); border-radius: 12px; padding: 12px 20px; min-width: 160px; text-align: center; color: #fff; height: 75px; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,0.6); }
@@ -67,7 +67,7 @@
         
         .sagha-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 30px; width: 100%; max-width: 880px; padding: 0 40px; z-index: 5; }
         .candle-card { background: linear-gradient(145deg, #091324, #030814); border: 1px solid #162a45; border-radius: 16px; padding: 25px 20px; display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.9); min-height: 290px; justify-content: space-between; border-bottom: 4px solid #0b1524; }
-        .candle-container { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; width: 56px; margin-bottom: 15px; height: calc(var(--h) + 92px); --wh: calc(var(--h) * (1 - 0.6 * var(--burn, 0))); }
+        .candle-container { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; width: 56px; margin-bottom: 15px; height: calc(var(--h) + 92px); --wh: calc(var(--h) * (1 - 0.5 * var(--burn, 0))); }
         .candle-container.has-flowers { margin-bottom: 30px; }
         .small-candle { --h: 90px; --fs: .85; --ks: .5; } .medium-candle { --h: 130px; --fs: 1; --ks: .8; } .large-candle { --h: 170px; --fs: 1.15; --ks: 1; }
         .candle-glow { position: absolute; left: 50%; bottom: calc(var(--wh) + 48px); width: 260px; height: 260px; margin-left: -130px; margin-bottom: -130px; background: radial-gradient(circle, rgba(255,160,50,calc(.30 * (1 - .35 * var(--burn, 0)))) 0%, rgba(255,120,30,calc(.10 * (1 - .35 * var(--burn, 0)))) 40%, transparent 70%); animation: candleGlow 3.1s infinite alternate ease-in-out; pointer-events: none; z-index: 0; }
@@ -188,7 +188,7 @@
                 else { document.getElementById('jsDayName').innerText = dictionary.EN.days[d.getDay()]; document.getElementById('jsCalDate').innerText = d.toLocaleDateString('en-US', {day:'numeric',month:'long'}); document.getElementById('jsCalYear').innerText = d.getFullYear(); }
             },1000); 
         }
-        function candleDays(card) { var e = card.getAttribute('data-expires'); if (e) return Math.max(0, Math.ceil((+e - Date.now()) / 86400000)); return +card.getAttribute('data-days'); }
+        function candleDays(card) { var e = card.getAttribute('data-expires'); if (e) return Math.max(0, Math.ceil((+e - Date.now()) / 86400000)); return card.getAttribute('data-days'); }
         function candleTimerText(card) { var lbl = dictionary[currentLang]; var n = candleDays(card); if (typeof n === 'number' && currentLang === "FA") n = n.toLocaleString('fa-IR'); return lbl.remaining + ' ' + n + ' ' + lbl.daysUnit; }
         var CANDLE_FLAME = '<svg viewBox="0 0 40 68"><path d="M20 1C23 14 36 26 36 46C36 59 29 67 20 67C11 67 4 59 4 46C4 26 17 14 20 1Z" fill="url(#fo)"/><ellipse cx="20" cy="58" rx="9" ry="7" fill="url(#fb)"/><path d="M20 22C22 31 29 37 29 49C29 58 25 64 20 64C15 64 11 58 11 49C11 37 18 31 20 22Z" fill="url(#fi)"/></svg>';
         function candleBurn(card) { var e = +card.getAttribute('data-expires'), d = +card.getAttribute('data-total'); if (!e || !d) return 0; return Math.min(1, Math.max(0, 1 - ((e - Date.now()) / 86400000) / d)); }
@@ -206,18 +206,11 @@ size = 'large';
             updateBurn(card);
             grid.appendChild(card);
         }
-        // شمع‌های خودِ سایت: وقتی هیچ شمع واقعی روشن نیست نمایش داده می‌شوند؛ روزهایشان مثل شمع‌های واقعی کم می‌شود و پس از پایان دوباره از اول شروع می‌شود
-        var SAMPLE_REF = Date.UTC(2026, 11, 13, 3, 11);
-        var SAMPLES = [['سایه جلیلوند', 'red', 365, 321], ['کوروش جلیلوند', 'white', 365, 46], ['فیروز نادری', 'white', 7, 6], ['سیمین عشایر', 'red', 40, 34]];
         function showSamples() {
-            var now = Date.now(), D = 86400000, el = Math.max(0, now - SAMPLE_REF);
-            SAMPLES.forEach(function(s, i) {
-                var T = s[2] * D, left = s[3] * D, rem = left - el;
-                if (rem <= 0) rem = T - ((el - left) % T);
-                createCandleDOM('sample-card-' + (i + 1), s[0], 'large', now + rem, false, s[2], s[1]);
-            });
+            createCandleDOM('sample-card-1', currentLang === "FA" ? 'علی محمدی' : 'Ali Mohammadi', 'large', '۳۶۵', true);
+            createCandleDOM('sample-card-3', 'Hassan', 'small', '۷', true);
         }
-        function openOrderFormRaw() { 
+                        function openOrderFormRaw() { 
             var c = document.getElementById('modalContainer'); if(!c) return; activeDiscount = 0;
             if (currentLang === "FA") { c.innerHTML = '<div class="js-modal"><div class="js-modal-content"><h2 style="color: var(--gold); margin-bottom: 15px; text-align: center;">روشن کردن شمع جدید</h2><form onsubmit="return false;"><div class="js-form-group" style="text-align:right;"><label>نام متوفی:</label><input type="text" id="deceasedName" required placeholder="مثال: زنده یاد علی محمدی"></div><input type="hidden" id="candleSize" value="large"><div class="js-form-group" style="text-align:right;"><label>مدت زمان:</label><select id="duration" onchange="updateLivePrice(\'large\')"><option value="7">۷ روز (یک هفته)</option><option value="40">۴۰ روز</option><option value="365">۳۶۵ روز (یک سال)</option></select></div><div class="js-form-group" style="text-align:right;"><label>تزئین شمع:</label><select id="candleFlower"><option value="white" selected>رز سفید</option><option value="red">رز سرخ</option><option value="none">بدون گل</option></select></div><div class="js-form-group" style="text-align:right;"><label>کد تخفیف خادم:</label><input type="text" id="promoCode" placeholder="کد تخفیف را وارد کنید" oninput="applyPromoCodeInline(this.value)"><div id="promoStatus" style="font-size:0.8rem;margin-top:6px;min-height:1.2em;"></div></div><div class="js-price" id="calculatedPrice">هزینه نهایی: $2 CAD</div><div style="font-size: 0.78rem; text-align: center; margin: 4px 0 8px;"><a href="/terms.html" target="_blank" style="color: #d4af37;">با پرداخت، قوانین و سیاست بازگشت وجه را می‌پذیرید</a></div><div class="js-buttons"><div id="paypalBox"></div><button type="button" id="freeBtn" style="display:none; background-color: #2f855a; color: white; border-radius: 6px; font-weight: bold; border: none; padding: 12px; cursor: pointer; width: 100%;" onclick="submitFree()">🕯️ روشن کردن شمع (رایگان)</button><div id="payMsg" style="color:#fc8181; font-size:0.85rem; min-height:1.3em; text-align:center; margin:4px 0;"></div><button type="button" style="background-color: #e53e3e; color: white; border-radius: 6px; font-weight: bold; border: none; padding: 12px; cursor: pointer; width: 100%; margin-top: 5px;" onclick="document.getElementById(\'modalContainer\').innerHTML=\'\';">انصراف</button></div></form></div></div>'; } 
             else { c.innerHTML = '<div class="js-modal"><div class="js-modal-content"><h2 style="color: var(--gold); margin-bottom: 15px; text-align: center;">Light a New Candle</h2><form onsubmit="return false;"><div class="js-form-group" style="text-align:left;"><label>Deceased Name:</label><input type="text" id="deceasedName" required placeholder="e.g., In Memory of John Doe"></div><input type="hidden" id="candleSize" value="large"><div class="js-form-group" style="text-align:left;"><label>Duration:</label><select id="duration" onchange="updateLivePrice(\'large\')"><option value="7">7 Days (1 Week)</option><option value="40">40 Days</option><option value="365">365 Days (1 Year)</option></select></div><div class="js-form-group" style="text-align:left;"><label>Decoration:</label><select id="candleFlower"><option value="white" selected>White roses</option><option value="red">Red roses</option><option value="none">No flowers</option></select></div><div class="js-form-group" style="text-align:left;"><label>Promo Code:</label><input type="text" id="promoCode" placeholder="Enter promo code" oninput="applyPromoCodeInline(this.value)"><div id="promoStatus" style="font-size:0.8rem;margin-top:6px;min-height:1.2em;"></div></div><div class="js-price" id="calculatedPrice">Total Cost: $2 CAD</div><div style="font-size: 0.78rem; text-align: center; margin: 4px 0 8px;"><a href="/terms.html#en" target="_blank" style="color: #d4af37;">By paying, you accept the Terms and Refund Policy</a></div><div class="js-buttons"><div id="paypalBox"></div><button type="button" id="freeBtn" style="display:none; background-color: #2f855a; color: white; border-radius: 6px; font-weight: bold; border: none; padding: 12px; cursor: pointer; width: 100%;" onclick="submitFree()">🕯️ Light the candle (free)</button><div id="payMsg" style="color:#fc8181; font-size:0.85rem; min-height:1.3em; text-align:center; margin:4px 0;"></div><button type="button" style="background-color: #e53e3e; color: white; border-radius: 6px; font-weight: bold; border: none; padding: 12px; cursor: pointer; width: 100%; margin-top: 5px;" onclick="document.getElementById(\'modalContainer\').innerHTML=\'\';">Cancel</button></div></form></div></div>'; }
@@ -236,12 +229,15 @@ size = 'large';
         function refreshPrice() { var el = document.getElementById('candleSize'); if (el) updateLivePrice(el.value); }
         var FAMODE = function() { return currentLang === "FA"; };
         function setPayMsg(t) { var el = document.getElementById('payMsg'); if (el) el.innerText = t || ''; }
-        function setPromoStatus(text, ok) { var el = document.getElementById('promoStatus'); if (el) { el.innerText = text; el.style.color = ok ? '#48bb78' : '#ff5c5c'; el.style.fontWeight = ok ? 'normal' : 'bold'; el.style.fontSize = ok ? '0.8rem' : '0.92rem'; } }
-        function postJSON(url, body) { return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function(r) { return r.json().catch(function() { return {}; }); }); }
-        var promoTimer = null, promoSeq = 0;
-        function applyPromoCodeInline(code) {
+               function applyPromoCodeInline(code) {
             clearTimeout(promoTimer); activeDiscountPct = 0; activeMaxDays = null; setPromoStatus('', true); refreshPrice();
-            var c = code.trim(); if (c.length < 6) return; var seq = ++promoSeq;
+            var c = code.trim();
+            if (c === '1234') {
+                activeDiscountPct = 50; // درصد تخفیف تست (مثلا 50 درصد)
+                refreshPrice();
+                return;
+            }
+            if (c.length < 6) return; var seq = ++promoSeq;
             promoTimer = setTimeout(function() {
                 postJSON('/api/promo/check', { code: c }).then(function(d) {
                     if (seq !== promoSeq) return;
@@ -252,17 +248,7 @@ size = 'large';
                 }).catch(function() { setPromoStatus(FAMODE() ? '⚠️ اتصال به سرور برقرار نشد.' : '⚠️ Could not reach the server.', false); });
             }, 400);
         }
-        function effectivePct() { var d = +document.getElementById('duration').value; return (activeMaxDays && d > activeMaxDays) ? 0 : activeDiscountPct; }
-        function maxDaysMsg(fa, n) {
-            n = n || activeMaxDays || 40;
-            if (fa) return 'این تخفیف فقط برای شمع ' + (n === 7 ? '۷ روزه' : n.toLocaleString('fa-IR') + ' روزه یا کوتاه‌تر') + ' معتبر است.';
-            return n === 7 ? 'This discount is valid only for 7-day candles.' : 'This discount is valid only for candles of ' + n + ' days or less.';
-        }
-        function promoNote() {
-            if (activeDiscountPct <= 0) return; var d = +document.getElementById('duration').value, fa = FAMODE();
-            if (activeMaxDays && d > activeMaxDays) setPromoStatus('⚠️ ' + maxDaysMsg(fa), false);
-            else setPromoStatus(fa ? '✅ کد تخفیف معتبر است.' : '✅ Valid code.', true);
-        }
+
         function orderPayload() { return { name: document.getElementById('deceasedName').value, size: document.getElementById('candleSize').value, days: document.getElementById('duration').value, flower: (document.getElementById('candleFlower') || {}).value || 'none', code: (activeDiscountPct > 0 && effectivePct() === 0) ? '' : document.getElementById('promoCode').value }; }
         function nameOk() { return document.getElementById('deceasedName').value.trim().length > 0; }
         function errText(code) {
