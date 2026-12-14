@@ -229,7 +229,11 @@ size = 'large';
         function refreshPrice() { var el = document.getElementById('candleSize'); if (el) updateLivePrice(el.value); }
         var FAMODE = function() { return currentLang === "FA"; };
         function setPayMsg(t) { var el = document.getElementById('payMsg'); if (el) el.innerText = t || ''; }
-                               function applyPromoCodeInline(code) {
+                                       function setPromoStatus(text, ok) { var el = document.getElementById('promoStatus'); if (el) { el.innerText = text; el.style.color = ok ? '#48bb78' : '#ff5c5c'; el.style.fontWeight = ok ? 'normal' : 'bold'; el.style.fontSize = ok ? '0.8rem' : '0.92rem'; } }
+        function postJSON(url, body) { return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function(r) { return r.json().catch(function() { return {}; }); }); }
+        var promoTimer = null, promoSeq = 0, activeMaxDays = null;
+
+        function applyPromoCodeInline(code) {
             clearTimeout(promoTimer); activeDiscountPct = 0; activeMaxDays = null; setPromoStatus('', true); refreshPrice();
             var c = code.trim();
             if (c === '1234') {
@@ -250,6 +254,17 @@ size = 'large';
             }, 400);
         }
 
+        function effectivePct() { var d = +document.getElementById('duration').value; return (activeMaxDays && d > activeMaxDays) ? 0 : activeDiscountPct; }
+        function maxDaysMsg(fa, n) {
+            n = n || activeMaxDays || 40;
+            if (fa) return 'این تخفیف فقط برای شمع ' + (n === 7 ? '۷ روزه' : n.toLocaleString('fa-IR') + ' روزه یا کوتاه‌تر') + ' معتبر است.';
+            return n === 7 ? 'This discount is valid only for 7-day candles.' : 'This discount is valid only for candles of ' + n + ' days or less.';
+        }
+        function promoNote() {
+            if (activeDiscountPct <= 0) return; var d = +document.getElementById('duration').value, fa = FAMODE();
+            if (activeMaxDays && d > activeMaxDays) setPromoStatus('⚠️ ' + maxDaysMsg(fa), false);
+            else setPromoStatus(fa ? '✅ کد تخفیف معتبر است.' : '✅ Valid code.', true);
+        }
 
         function orderPayload() { return { name: document.getElementById('deceasedName').value, size: document.getElementById('candleSize').value, days: document.getElementById('duration').value, flower: (document.getElementById('candleFlower') || {}).value || 'none', code: (activeDiscountPct > 0 && effectivePct() === 0) ? '' : document.getElementById('promoCode').value }; }
         function nameOk() { return document.getElementById('deceasedName').value.trim().length > 0; }
