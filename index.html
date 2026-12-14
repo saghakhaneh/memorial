@@ -3,6 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#020612">
+    <meta name="description" content="به نیت اموات و عزیزان درگذشته خود شمعی روشن کنید؛ بازگشت همه بسوی اوست.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="سقاخانه مجازی یادبود">
+    <meta property="og:title" content="سقاخانه مجازی یادبود">
+    <meta property="og:description" content="به نیت اموات و عزیزان درگذشته خود شمعی روشن کنید.">
+    <meta property="og:url" content="https://saghakhaneh.ca/">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:image" content="https://saghakhaneh.ca/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://saghakhaneh.ca/og-image.jpg">
+    <meta name="apple-mobile-web-app-title" content="سقاخانه">
     <title>سقاخانه مجازی | یادبود اموات</title>
     <style>
         :root { --card-bg: rgba(6, 13, 26, 0.96); --gold: #d4af37; --glow: rgba(212, 175, 55, 0.3); }
@@ -11,7 +30,7 @@
         
         .main-wrapper { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 1100px; padding: 0 80px; position: relative; }
         .main-wrapper::before, .main-wrapper::after { content: ''; position: fixed; top: 0; width: 60px; height: 100vh; z-index: 10; background-color: #040c16; box-shadow: 0 0 25px rgba(0,0,0,0.8); background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMjAiIHZpZXdCb3g9IjAgMCA2MCAxMjAiPjxwYXRoIGQ9Ik0zMCAwIEM0NSAyMCwgNTUgNDAsIDMwIDYwIEMxNSA0MCwgNSAyMCwgMzAgMCBaIE0zMCA2MCBDNDUgODAsIDU1IDEwMCwgMzAgMTIwIEMxNSAxMDAsIDUgODAsIDMwIDYwIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q0YWYzNyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIzIiBmaWxsPSIjMDBiZmZmIi8+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMyIgZmlsbD0iIzAwYmZmZiIvPjwvc3ZnPg=="); background-repeat: repeat-y; }
-        .main-wrapper::before { right: 0; border-left: 2px solid var(--gold); } .main-wrapper::after { left: 0; border-right: 2px solid var(--gold); }
+        .main-wrapper::before { right: max(0px, calc(50% - 610px)); border-left: 2px solid var(--gold); } .main-wrapper::after { left: max(0px, calc(50% - 610px)); border-right: 2px solid var(--gold); }
         
         header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid var(--gold); padding-bottom: 20px; width: 100%; text-shadow: 0 3px 6px rgba(0,0,0,0.9); z-index: 15; position: relative; }
         h1 { color: var(--gold); font-size: 2.3rem; margin-bottom: 10px; font-weight: bold; }
@@ -23,21 +42,22 @@
         .cta-btn:hover { transform: scale(1.03); }
         .lang-switch-btn { background-color: transparent; border: 2px solid var(--gold); color: var(--gold); padding: 8px 20px; font-size: 1rem; font-weight: bold; border-radius: 20px; cursor: pointer; min-width: 65px; }
         
-        .audio-container { display: flex; align-items: center; background-color: #071222; border: 2px solid var(--gold); border-radius: 25px; padding: 4px 15px; gap: 10px; }
-        .audio-select { background: transparent; border: none; color: #fff; font-size: 0.95rem; font-weight: bold; outline: none; cursor: pointer; }
+        .audio-container { display: flex; align-items: center; max-width: 100%; background-color: #071222; border: 2px solid var(--gold); border-radius: 25px; padding: 4px 15px; gap: 10px; }
+        .audio-select { min-width: 0; background: transparent; border: none; color: #fff; font-size: 0.95rem; font-weight: bold; outline: none; cursor: pointer; }
         .audio-select option { background-color: #071222; color: #fff; }
-        .audio-btn { background: none; border: none; color: var(--gold); font-size: 1.2rem; cursor: pointer; }
+        .audio-btn { background: none; border: none; color: var(--gold); font-size: 1.2rem; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
         
         .widget-panel { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 25px; gap: 15px; user-select: none; z-index: 15; position: relative; }
         .clock-widget, .calendar-widget { background: linear-gradient(145deg, #071424, #020712); border: 2px solid var(--gold); border-radius: 12px; padding: 12px 20px; min-width: 160px; text-align: center; color: #fff; height: 75px; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,0.6); }
         .clock-day, .cal-date { font-size: 0.95rem; color: var(--gold); font-weight: bold; }
         .clock-time, .cal-year { font-size: 1.25rem; font-weight: bold; color: #48bb78; text-shadow: 0 0 10px rgba(72,187,120,0.4); font-family: monospace; }
         
-        .marquee-widget { flex: 1; background: linear-gradient(to right, #020b18, #0a1f38, #020b18); border: 2px solid var(--gold); border-radius: 12px; height: 75px; overflow: hidden; display: flex; align-items: center; cursor: pointer; box-shadow: inset 0 0 20px rgba(0,191,255,0.15), 0 8px 20px rgba(0,0,0,0.6); position: relative; }
+        .marquee-widget { flex: 1; background: linear-gradient(to right, #020b18, #0a1f38, #020b18); border: 2px solid var(--gold); border-radius: 12px; height: 75px; overflow: hidden; display: flex; align-items: center; cursor: default; box-shadow: inset 0 0 20px rgba(0,191,255,0.15), 0 8px 20px rgba(0,0,0,0.6); position: relative; }
         .marquee-widget::before { content: ''; position: absolute; top:0; left:0; width:100%; height:100%; background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgdmlld0JveD0iMCAwIDMwIDMwIj48cGF0aCBkPSJNMTUgMCBMMzAgMTUgTDE1IDMwIEwwIDE1IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q0YWYzNyIgc3Ryb2tlLXdpZHRoPSIwLjUiIHN0cm9rZS1vcGFjaXR5PSIwLjE1Ii8+PC9zdmc+"); pointer-events: none; }
         .marquee-box { display: flex; width: 100%; overflow: hidden; pointer-events: none; }
         .marquee-inner { display: flex; width: max-content; }
         .marquee-rtl { animation: scrollRTL 25s linear infinite; direction: rtl; } .marquee-ltr { animation: scrollLTR 25s linear infinite; direction: ltr; }
+        @media (hover: hover) { .marquee-widget:hover .marquee-inner { animation-play-state: paused; } }
         .marquee-text-block { color: #f7fafc; font-size: 1.15rem; font-weight: bold; white-space: nowrap; padding: 0 120px; display: inline-block; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
         @keyframes scrollRTL { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(50%,0,0); } }
         @keyframes scrollLTR { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(-50%,0,0); } }
@@ -46,15 +66,24 @@
         .shrine-frame { position: relative; width: 100%; margin-top: 10px; display: flex; flex-direction: column; align-items: center; z-index: 1; border-radius: 475px 475px 0 0 / 450px 450px 0 0; border-top: 5px solid var(--gold); border-left: 3px solid rgba(212,175,55,0.4); border-right: 3px solid rgba(212,175,55,0.4); box-shadow: inset 0 25px 60px rgba(0,0,0,0.95), 0 12px 40px rgba(0,0,0,0.7); padding: 220px 0 60px 0; height: auto; min-height: 580px; background-color: #02091a; background-image: radial-gradient(ellipse at top, rgba(212, 175, 55, 0.3) 0%, rgba(2, 6, 20, 0.99) 65%), url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cGF0aCBkPSJNMCAwIEMxMCAxMCwgMzAgMTAsIDQwIDAgTTQwIDQwIEMzMCAzMCwgMTAgMzAsIDAgNDAgTTAgNDAgQzEwIDMwLCAxMCAxMCwgMCAwIE00MCAwIEMzMCAxMCwgMzAgMzAsIDQwIDQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZDNiNjIiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2Utb3BhY2l0eT0iMSIvPjwvc3ZnPg=="); }
         
         .sagha-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 30px; width: 100%; max-width: 880px; padding: 0 40px; z-index: 5; }
-        .candle-card { background: linear-gradient(145deg, #091324, #030814); border: 1px solid #162a45; border-radius: 16px; padding: 25px 20px; display: flex; flex-direction: column; align-items: center; position: relative; box-shadow: 0 15px 35px rgba(0,0,0,0.9); min-height: 290px; justify-content: space-between; border-bottom: 4px solid #0b1524; }
-        .candle-container { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 60px; margin-bottom: 15px; }
-        .small-candle { height: 90px; } .medium-candle { height: 130px; } .large-candle { height: 170px; }
-        .candle-wax { background: linear-gradient(to right, #9c7a23 0%, #f3e5ab 25%, #fff8dc 50%, #e8d896 75%, #aa842c 100%); border-radius: 6px 6px 4px 4px; width: 100%; height: 100%; position: relative; box-shadow: inset 0 4px 6px rgba(255,255,255,0.4), inset 0 -10px 20px rgba(0,0,0,0.5); }
-        .candle-wax::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px; background: linear-gradient(to right, #b48d32, #fff8dc, #b48d32); border-radius: 50%; }
-        .candle-wick-element { position: absolute; top: -5px; left: 50%; transform: translateX(-50%); width: 2px; height: 7px; background-color: #111; z-index: 4; }
-        .flame { position: absolute; bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%); transform-origin: center bottom; border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%; background: linear-gradient(to bottom, #ffffff 0%, #ffea00 40%, #ff6a00 80%, rgba(0,0,255,0.3) 100%); animation: swayAndFlicker 0.25s infinite alternate ease-in-out; filter: drop-shadow(0 0 12px #ffaa00); z-index: 5; }
-        .small-candle .flame { width: 14px; height: 26px; } .medium-candle .flame { width: 18px; height: 34px; } .large-candle .flame { width: 22px; height: 42px; }
-        @keyframes swayAndFlicker { 0% { transform: translateX(-50%) rotate(-1.5deg) scaleX(0.95); } 100% { transform: translateX(-50%) rotate(1.5deg) scaleX(1.05); } }
+        .candle-card { background: linear-gradient(145deg, #091324, #030814); border: 1px solid #162a45; border-radius: 16px; padding: 25px 20px; display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.9); min-height: 290px; justify-content: space-between; border-bottom: 4px solid #0b1524; }
+        .candle-container { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; width: 56px; margin-bottom: 15px; height: calc(var(--h) + 92px); --wh: calc(var(--h) * (1 - 0.6 * var(--burn, 0))); }
+        .candle-container.has-flowers { margin-bottom: 30px; }
+        .small-candle { --h: 90px; --fs: .85; --ks: .5; } .medium-candle { --h: 130px; --fs: 1; --ks: .8; } .large-candle { --h: 170px; --fs: 1.15; --ks: 1; }
+        .candle-glow { position: absolute; left: 50%; bottom: calc(var(--wh) + 48px); width: 260px; height: 260px; margin-left: -130px; margin-bottom: -130px; background: radial-gradient(circle, rgba(255,160,50,calc(.30 * (1 - .35 * var(--burn, 0)))) 0%, rgba(255,120,30,calc(.10 * (1 - .35 * var(--burn, 0)))) 40%, transparent 70%); animation: candleGlow 3.1s infinite alternate ease-in-out; pointer-events: none; z-index: 0; }
+        .flame { width: 40px; height: 68px; margin-bottom: -4px; position: relative; z-index: 3; transform-origin: 50% 100%; animation: swayAndFlicker .9s infinite alternate ease-in-out; filter: drop-shadow(0 0 10px rgba(255,150,30,.8)) drop-shadow(0 0 26px rgba(255,110,0,.45)); transform: scale(var(--fs, 1)); }
+        .flame svg { width: 100%; height: 100%; display: block; overflow: visible; }
+        .c-wick { width: 2px; height: 9px; background: linear-gradient(#1a1008, #4a3a2a); z-index: 2; border-radius: 1px; position: relative; }
+        .c-wick::after { content: ''; position: absolute; top: -1px; left: -1px; width: 4px; height: 4px; border-radius: 50%; background: #ff7a1a; box-shadow: 0 0 6px 2px rgba(255,120,20,.9); }
+        .c-top { width: 56px; height: 12px; border-radius: 50%; margin-bottom: -6px; z-index: 2; position: relative; background: radial-gradient(ellipse at 50% 55%, #ffd98a 0%, #f1d58f 40%, #c9a45a 100%); box-shadow: 0 0 14px rgba(255,170,60,.5); }
+        .candle-wax { width: 56px; height: var(--wh); position: relative; border-radius: 0 0 7px 7px; transition: height .35s ease; background: linear-gradient(to right, #a98a52 0%, #e9d7a6 22%, #fbf1d2 48%, #e4cf98 74%, #a2834b 100%); box-shadow: inset 0 -14px 22px rgba(0,0,0,.45), 0 10px 18px rgba(0,0,0,.6); overflow: hidden; }
+        .candle-wax::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255,160,50,.55), rgba(255,160,50,.12) 40%, transparent 70%); }
+        .candle-wax::after { content: ''; position: absolute; top: 0; right: 14px; width: 5px; height: 34%; border-radius: 0 0 4px 4px; background: linear-gradient(to right, #f6e7b8, #fff8e0); opacity: .8; }
+        .candle-flowers { position: absolute; left: 50%; bottom: -12px; width: 104px; transform: translateX(-50%) scale(var(--ks, 1)); transform-origin: 50% 100%; z-index: 4; pointer-events: none; filter: drop-shadow(0 4px 6px rgba(0,0,0,.65)); }
+        .candle-flowers img { width: 100%; display: block; }
+        @keyframes swayAndFlicker { 0% { transform: scale(var(--fs, 1)) skewX(-2deg) scaleY(.96); } 35% { transform: scale(var(--fs, 1)) skewX(1.5deg) scaleY(1.03); } 70% { transform: scale(var(--fs, 1)) skewX(-1deg) scaleY(.98); } 100% { transform: scale(var(--fs, 1)) skewX(2deg) scaleY(1.05); } }
+        @keyframes candleGlow { from { opacity: .82; transform: scale(.97); } to { opacity: 1; transform: scale(1.04); } }
+        @media (prefers-reduced-motion: reduce) { .flame, .candle-glow { animation: none; } }
         .name-tag { font-size: 1.15rem; font-weight: bold; color: #fff; text-align: center; margin-top: 10px; outline: none; width: 100%; text-shadow: 0 2px 4px #000; }
         .timer-tag { font-size: 0.8rem; color: #cbd5e0; margin-top: 5px; direction: ltr; font-weight: bold; }
         .admin-box { margin-top: 10px; width: 100%; border-top: 1px dashed #2d3748; padding-top: 8px; text-align: center; } 
@@ -63,10 +92,10 @@
         .js-modal-content { background-color: var(--card-bg); border: 2px solid var(--gold); padding: 30px; border-radius: 15px; width: 90%; max-width: 450px; box-shadow: 0 0 35px var(--gold); } .js-form-group { margin-bottom: 15px; } .js-modal-content label { display: block; margin-bottom: 6px; color: var(--gold); font-weight: bold; }
         .js-modal-content input[type="text"], .js-modal-content select { width: 100%; padding: 10px; background-color: #050b14; border: 1px solid #2d3748; color: #fff; border-radius: 6px; font-size: 1rem; outline: none; }
         .js-price { font-size: 1.4rem; font-weight: bold; color: #48bb78; text-align: center; margin: 10px 0; font-family: monospace; }
-        .js-buttons { display: flex; gap: 10px; } .js-buttons button { flex: 1; padding: 12px; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; font-weight: bold; color: white; }
+        .js-buttons { display: flex; flex-direction: column; gap: 10px; } .js-buttons button { flex: 1; padding: 12px; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; font-weight: bold; color: white; }
         footer { margin-top: 60px; margin-bottom: 30px; width: 100%; max-width: 950px; z-index: 15; position: relative; border-top: 1px dashed rgba(212, 175, 55, 0.3); padding-top: 25px; display: flex; justify-content: space-between; align-items: center; }
         .footer-right { text-align: right; flex: 1; white-space: nowrap; }
-        .footer-left { text-align: left; flex: 1.5; color: rgba(212, 175, 55, 0.7); font-size: 0.88rem; line-height: 1.6; margin: 0 20px; }
+        .footer-left { text-align: left; flex: 1.5; color: rgba(212, 175, 55, 0.7); font-size: 0.88rem; line-height: 1.6; margin: 0 20px; text-wrap: balance; }
         @media (max-width: 991px) {
             .main-wrapper { padding: 0 15px !important; } .main-wrapper::before, .main-wrapper::after { display: none !important; }
             h1 { font-size: 1.8rem !important; } .header-actions { flex-direction: column !important; gap: 15px !important; margin-top: 15px !important; }
@@ -82,20 +111,22 @@
     </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="fo" cx="50%" cy="72%" r="65%"><stop offset="0" stop-color="#ffd23a"/><stop offset=".55" stop-color="#ff8a14"/><stop offset="1" stop-color="#e2420a" stop-opacity=".85"/></radialGradient><radialGradient id="fi" cx="50%" cy="78%" r="60%"><stop offset="0" stop-color="#fffbe8"/><stop offset=".6" stop-color="#ffe98a"/><stop offset="1" stop-color="#ffc23a" stop-opacity="0"/></radialGradient><radialGradient id="fb" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3b6bff" stop-opacity=".75"/><stop offset="1" stop-color="#3b6bff" stop-opacity="0"/></radialGradient></defs></svg>
     <div class="main-wrapper">
         <header>
             <h1 id="tMainTitle">سقاخانه مجازی یادبود</h1>
             <p id="tSubTitle1">به نیت اموات و عزیزان درگذشته خود شمعی روشن کنید</p>
             <p id="tSubTitle2">بازگشت همه بسوی اوست</p>
-            <p>* * *</p>
             <div class="header-actions" id="jsHeaderGrid">
                 <div class="header-left-side" id="jsLeftContainer">
                     <div class="audio-container">
                         <button class="audio-btn" id="jsAudioBtn" onclick="toggleSpiritualAudio()">▶️ پخش</button>
                         <select class="audio-select" id="jsAudioSelect" onchange="changeAudioSource()">
+                            <option value="" id="tAudio0" selected disabled hidden>🎵 انتخاب صوت</option>
                             <option value="audio1.mp3" id="tAudio1">🎵 نوای ملایم نی سنتی</option>
                             <option value="audio2.mp3" id="tAudio2">📖 تلاوت صوت قرآن کریم</option>
                             <option value="audio3.mp3" id="tAudio3">🕌 صلوات خاصه امام رضا</option>
+                            <option value="dua" id="tAudio4">🤲 دعای امروز</option>
                         </select>
                     </div>
                 </div>
@@ -104,22 +135,22 @@
             </div>
         </header><div class="widget-panel">
             <div class="clock-widget"><div class="clock-day" id="jsDayName">---</div><div class="clock-time" id="jsLiveClock">00:00:00</div></div>
-            <div class="marquee-widget" onclick="secureUpdateMarquee()"><div class="marquee-box"><div class="marquee-inner marquee-rtl" id="jsMarqueeInner"><div class="marquee-text-block" id="jsMarqueeText">📜 این سایت در حال راه‌اندازی و تکمیل است، برای ارتباط با ما از طریق آدرس ایمیل پائین این صفحه تماس گرفته شود * * به نیت شادی روح تمام درگذشتگان، پدران و مادران آسمانی صلوات یا فاتحه‌ای قرائت بفرمایید...</div><div class="marquee-text-block" id="jsMarqueeTextClone">📜 این سایت در حال راه‌اندازی و تکمیل است، برای ارتباط با ما از طریق آدرس ایمیل پائین این صفحه تماس گرفته شود * * به نیت شادی روح تمام درگذشتگان، پدران و مادران آسمانی صلوات یا فاتحه‌ای قرائت بفرمایید...</div></div></div></div>
+            <div class="marquee-widget"><div class="marquee-box"><div class="marquee-inner marquee-rtl" id="jsMarqueeInner"><div class="marquee-text-block" id="jsMarqueeText">📜 این سایت در حال راه‌اندازی و تکمیل است، برای ارتباط با ما از طریق آدرس ایمیل پائین این صفحه تماس گرفته شود * * به نیت شادی روح تمام درگذشتگان، پدران و مادران آسمانی صلوات یا فاتحه‌ای قرائت بفرمایید...</div><div class="marquee-text-block" id="jsMarqueeTextClone">📜 این سایت در حال راه‌اندازی و تکمیل است، برای ارتباط با ما از طریق آدرس ایمیل پائین این صفحه تماس گرفته شود * * به نیت شادی روح تمام درگذشتگان، پدران و مادران آسمانی صلوات یا فاتحه‌ای قرائت بفرمایید...</div></div></div></div>
             <div class="calendar-widget"><div class="cal-date" id="jsCalDate"></div><div class="cal-year" id="jsCalYear">----</div></div>
         </div>
         <div class="shrine-frame"><div class="sagha-grid" id="shrineGrid"></div></div>
         <footer>
-            <div class="footer-right" id="jsFooterRight"><p style="font-size: 0.9rem; color: #cbd5e0; margin-bottom: 4px; font-weight: bold;" id="tContactTitle">ارتباط با خادم سقاخانه مجازی:</p><a href="mailto:Info.saghakhaneh@gmail.com" style="color: var(--gold); font-size: 1.05rem; text-decoration: none; font-weight: bold; letter-spacing: 0.5px;">Info.saghakhaneh@gmail.com</a></div>
-            <div class="footer-left" id="tFooterLeftText">🕊️ عواید حاصل از هدایای روشن کردن شمع، منحصراً وقف توسعه و تأمین هزینه‌های نگهداری این بنیاد یادبود می‌گردد.</div>
+            <div class="footer-right" id="jsFooterRight"><p style="font-size: 0.9rem; color: #cbd5e0; margin-bottom: 4px; font-weight: bold;" id="tContactTitle">ارتباط با خادم سقاخانه مجازی:</p><a href="mailto:Info.saghakhaneh@gmail.com" style="color: var(--gold); font-size: 1.05rem; text-decoration: none; font-weight: bold; letter-spacing: 0.5px;">Info.saghakhaneh@gmail.com</a><div style="margin-top: 6px;"><a href="/terms.html" id="tTermsLink" style="color: #cbd5e0; font-size: 0.85rem; text-decoration: underline;">قوانین، بازگشت وجه و تماس</a></div></div>
+            <div class="footer-left" id="tFooterLeftText">مبلغ پرداختی هدایای روشن نمودن شمع، برای تأمین هزینه‌های نگهداری و توسعه سایت است.</div>
         </footer>
     </div>
     <div id="modalContainer"></div>
     <audio id="jsAudioPlayer" src=""></audio>
     <script>
-        var isPlaying=false; var currentLang="FA"; var activeDiscount = 0;
+        var isPlaying=false; var currentLang="FA"; var activeDiscount = 0; var activeDiscountPct = 0; var activeMaxDays = null; var paypalCfg = null; var paypalRendered = false; var SHOW_SAMPLES_WHEN_EMPTY = true;
         var dictionary = {
-            FA: { mainTitle: "سقاخانه مجازی یادبود", subTitle1: "به نیت اموات و عزیزان درگذشته خود شمعی روشن کنید", subTitle2: "بازگشت همه بسوی اوست", orderBtn: "+ روشن کردن شمع جدید", audioBtnPlay: "▶️ پخش", audioBtnStop: "⏸️ توقف", audio1: "🎵 نوای ملایم نی سنتی", audio2: "📖 تلاوت صوت قرآن کریم", audio3: "🕌 صلوات خاصه امام رضا", contactTitle: "ارتباط با خادم سقاخانه مجازی:", footerLeft: "🕊️ عواید حاصل از هدایای روشن کردن شمع, منحصراً وقف توسعه و تأمین هزینه‌های نگهداری این بنیاد یادبود می‌گردد.", marquee: "📜 این سایت در حال راه‌اندازی و تکمیل است، برای ارتباط با ما از طریق آدرس ایمیل پائین این صفحه تماس گرفته شود * * به نیت شادی روح تمام درگذشتگان، پدران و مادران آسمانی صلوات یا فاتحه‌ای قرائت بفرمایید...", days: ['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'], remaining: "باقی‌مانده:", daysUnit: "روز" },
-            EN: { mainTitle: "Virtual Memorial SaghaKhaneh", subTitle1: "Light a Candle in Loving Memory of Your Departed Loved Ones", subTitle2: "Indeed, to Him we shall return", orderBtn: "+ Light a New Candle", audioBtnPlay: "▶️ Play", audioBtnStop: "⏸️ Stop", audio1: "🎵 Traditional Ney Flute", audio2: "📖 Holy Quran Recitation", audio3: "🕌 Imam Reza Spiritual Salawat", contactTitle: "Contact the Custodian:", footerLeft: "🕊️ All proceeds from candle offerings are exclusively dedicated to the maintenance and technical development of this virtual memorial site.", marquee: "📜 This website is currently under development. To contact us, please use the email address at the bottom of this page. * * Please recite a prayer for the peace of all departed souls...", days: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], remaining: "Remaining:", daysUnit: "days" }
+            FA: { mainTitle: "سقاخانه مجازی یادبود", subTitle1: "به نیت اموات و عزیزان درگذشته خود شمعی روشن کنید", subTitle2: "بازگشت همه بسوی اوست", orderBtn: "+ روشن کردن شمع جدید", audioBtnPlay: "▶️ پخش", audioBtnStop: "⏸️ توقف", audio0: "🎵 انتخاب صوت", audio1: "🎵 نوای ملایم نی سنتی", audio2: "📖 تلاوت صوت قرآن کریم", audio3: "🕌 صلوات خاصه امام رضا", audio4: "🤲 دعای امروز", contactTitle: "ارتباط با خادم سقاخانه مجازی:", terms: "قوانین، بازگشت وجه و تماس", footerLeft: "مبلغ پرداختی هدایای روشن نمودن شمع، برای تأمین هزینه‌های نگهداری و توسعه سایت است.", marquee: "📜 این سایت در حال راه‌اندازی و تکمیل است، برای ارتباط با ما از طریق آدرس ایمیل پائین این صفحه تماس گرفته شود * * به نیت شادی روح تمام درگذشتگان، پدران و مادران آسمانی صلوات یا فاتحه‌ای قرائت بفرمایید...", days: ['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'], remaining: "باقی‌مانده:", daysUnit: "روز" },
+            EN: { mainTitle: "Virtual Memorial SaghaKhaneh", subTitle1: "Light a Candle in Loving Memory of Your Departed Loved Ones", subTitle2: "Indeed, to Him we shall return", orderBtn: "+ Light a New Candle", audioBtnPlay: "▶️ Play", audioBtnStop: "⏸️ Stop", audio0: "🎵 Choose a sound", audio1: "🎵 Traditional Ney Flute", audio2: "📖 Holy Quran Recitation", audio3: "🕌 Imam Reza Spiritual Salawat", audio4: "🤲 Today's Supplication", contactTitle: "Contact the Custodian:", terms: "Terms, Refunds & Contact", footerLeft: "The amount paid for candle gifts goes toward covering the costs of maintaining and developing the site.", marquee: "📜 This website is currently under development. To contact us, please use the email address at the bottom of this page. * * Please recite a prayer for the peace of all departed souls...", days: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], remaining: "Remaining:", daysUnit: "days" }
         };
         function toggleLanguageSystem() {
             var root = document.getElementById('jsHtmlRoot'); var btn = document.getElementById('jsLangBtn'); var inner = document.getElementById('jsMarqueeInner');
@@ -136,41 +167,20 @@
             updateDOMTexts(); refreshCandleLanguages();
         }
         function updateDOMTexts() {
-            var d = dictionary[currentLang]; document.getElementById('tMainTitle').innerText = d.mainTitle; document.getElementById('tSubTitle1').innerText = d.subTitle1; document.getElementById('tSubTitle2').innerText = d.subTitle2; document.getElementById('tOrderBtn').innerText = d.orderBtn; document.getElementById('jsAudioBtn').innerText = isPlaying ? d.audioBtnStop : d.audioBtnPlay; document.getElementById('tAudio1').innerText = d.audio1; document.getElementById('tAudio2').innerText = d.audio2; document.getElementById('tAudio3').innerText = d.audio3; document.getElementById('tContactTitle').innerText = d.contactTitle; document.getElementById('tFooterLeftText').innerText = d.footerLeft; document.getElementById('jsMarqueeText').innerText = d.marquee; document.getElementById('jsMarqueeTextClone').innerText = d.marquee;
+            var d = dictionary[currentLang]; document.getElementById('tMainTitle').innerText = d.mainTitle; document.getElementById('tSubTitle1').innerText = d.subTitle1; document.getElementById('tSubTitle2').innerText = d.subTitle2; document.getElementById('tOrderBtn').innerText = d.orderBtn; document.getElementById('jsAudioBtn').innerText = isPlaying ? d.audioBtnStop : d.audioBtnPlay; document.getElementById('tAudio0').innerText = d.audio0; document.getElementById('tAudio1').innerText = d.audio1; document.getElementById('tAudio2').innerText = d.audio2; document.getElementById('tAudio3').innerText = d.audio3; document.getElementById('tAudio4').innerText = d.audio4; document.getElementById('tContactTitle').innerText = d.contactTitle; var tl = document.getElementById('tTermsLink'); tl.innerText = d.terms; tl.href = '/terms.html' + (currentLang === "EN" ? '#en' : ''); document.getElementById('tFooterLeftText').innerText = d.footerLeft; document.getElementById('jsMarqueeText').innerText = d.marquee; document.getElementById('jsMarqueeTextClone').innerText = d.marquee;
         }
         function refreshCandleLanguages() {
-            var lbl = dictionary[currentLang];
-            document.querySelectorAll('.candle-card').forEach(function(card) {
-                var timerTag = card.querySelector('.timer-tag'); var days = timerTag.getAttribute('data-days'); timerTag.innerText = lbl.remaining + " " + days + " " + lbl.daysUnit;
-                var input = card.querySelector('.admin-input'); if (input) input.placeholder = currentLang === "FA" ? "🔒 مدیریت شمع" : "🔒 Manage Candle";
-                var delBtn = card.querySelector('.action-btn'); if (delBtn) delBtn.innerText = currentLang === "FA" ? "حذف کامل شمع" : "Delete Candle";
-            });
+            document.querySelectorAll('.candle-card').forEach(function(card) { var t = card.querySelector('.timer-tag'); if (t) t.innerText = candleTimerText(card); updateBurn(card); });
         }
         function toggleSpiritualAudio() {
-            var p = document.getElementById('jsAudioPlayer'); var b = document.getElementById('jsAudioBtn'); var src = document.getElementById('jsAudioSelect').value; var d = dictionary[currentLang];
+            var sel = document.getElementById('jsAudioSelect'); if (!sel.value) sel.value = 'audio1.mp3';
+            var p = document.getElementById('jsAudioPlayer'); var b = document.getElementById('jsAudioBtn'); var src = resolveAudioSrc(document.getElementById('jsAudioSelect').value); var d = dictionary[currentLang];
             if (isPlaying) { p.pause(); b.innerText = d.audioBtnPlay; isPlaying = false; } else { p.src = src; p.play().catch(function(){ alert("🔒 برای اولین بار پخش، لطفاً دکمه تایید مرورگر را لمس بفرمایید تا پخش فایل صوتی آغاز شود."); p.play(); }); b.innerText = d.audioBtnStop; isPlaying = true; }
         }
-        function changeAudioSource() { if (isPlaying) { var src = document.getElementById('jsAudioSelect').value; var p = document.getElementById('jsAudioPlayer'); p.src = src; p.play(); } }
+        function resolveAudioSrc(v) { if (v !== 'dua') return v; var names = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat']; return 'dua-' + names[new Date().getDay()] + '.mp3'; }
+        document.getElementById('jsAudioPlayer').addEventListener('error', function() { if (!isPlaying) return; isPlaying = false; document.getElementById('jsAudioBtn').innerText = dictionary[currentLang].audioBtnPlay; alert(currentLang === "FA" ? 'فایل صوتی این گزینه هنوز بارگذاری نشده است.' : 'The audio file for this option is not available yet.'); });
+        function changeAudioSource() { if (isPlaying) { var src = resolveAudioSrc(document.getElementById('jsAudioSelect').value); var p = document.getElementById('jsAudioPlayer'); p.src = src; p.play(); } }
         document.querySelectorAll('.clock-widget, .calendar-widget').forEach(function(el) { el.addEventListener('dblclick', function(e) { e.preventDefault(); e.stopPropagation(); return false; }, true); });
-        document.addEventListener('keydown', function(event) { if (event.key === 'm' || event.key === 'M' || event.key === 'ئ') { secureUpdateMarquee(); } });
-        function hashDJB2(str) {
-            var hash = 5381;
-            for (var i = 0; i < str.length; i++) { hash = ((hash << 5) + hash) + str.charCodeAt(i); hash = hash & hash; }
-            return Math.abs(hash);
-        }
-        function secureUpdateMarquee() {
-            var p = prompt(currentLang === "FA" ? "🔒 رمز ورود خادم سقاخانه را وارد کنید:" : "🔒 Enter Custodian Password:");
-            if (p === "Jalil40") {
-                var t = prompt(currentLang === "FA" ? "📜 متن جدید کتیبه را وارد نمایید:" : "📜 Enter new text for the banner:", document.getElementById('jsMarqueeText').innerText);
-                if (t && t.trim() !== "") { document.getElementById('jsMarqueeText').innerText = t; document.getElementById('jsMarqueeTextClone').innerText = t; dictionary[currentLang].marquee = t; localStorage.setItem('saghaMarquee', t); alert(currentLang === "FA" ? "✅ کتیبه با موفقیت به روز رسانی شد و ذخیره گردید." : "✅ Banner updated and saved successfully."); }
-            } else if (p !== null) { alert(currentLang === "FA" ? "❌ رمز ورود اشتباه است." : "❌ Incorrect Password."); }
-        }
-        window.onload = function() { 
-            initClockAndCalendar(); 
-            var savedMarquee = localStorage.getItem('saghaMarquee');
-            if (savedMarquee) { document.getElementById('jsMarqueeText').innerText = savedMarquee; document.getElementById('jsMarqueeTextClone').innerText = savedMarquee; dictionary.FA.marquee = savedMarquee; dictionary.EN.marquee = savedMarquee; }
-            createCandleDOM('sample-card-1', currentLang === "FA" ? 'علی محمدی' : 'Ali Mohammadi', 'large', '۳۶۵'); createCandleDOM('sample-card-2', currentLang === "FA" ? 'محمدی' : 'Mohammadi', 'medium', '۴۰'); createCandleDOM('sample-card-3', 'Hassan', 'small', '۷'); 
-        };
         function initClockAndCalendar(){ 
             var days = ['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
             setInterval(function(){ 
@@ -178,45 +188,160 @@
                 else { document.getElementById('jsDayName').innerText = dictionary.EN.days[d.getDay()]; document.getElementById('jsCalDate').innerText = d.toLocaleDateString('en-US', {day:'numeric',month:'long'}); document.getElementById('jsCalYear').innerText = d.getFullYear(); }
             },1000); 
         }
-        function createCandleDOM(id, name, size, duration) { 
-            var grid = document.getElementById('shrineGrid'); 
-            if(grid) { 
-                var card = document.createElement('div'); card.className = 'candle-card'; card.id = id; var lbl = dictionary[currentLang];
-                card.innerHTML = '<div class="candle-container ' + size + '-candle"><div class="flame"></div><div class="candle-wax"><div class="candle-wick-element"></div></div></div><div class="name-tag" contenteditable="true">' + name + '</div><div class="timer-tag" data-days="' + duration + '">' + lbl.remaining + ' ' + duration + ' ' + lbl.daysUnit + '</div><div class="admin-box"><input type="password" class="admin-input" placeholder="' + (currentLang === "FA" ? "🔒 مدیریت شمع" : "🔒 Manage Candle") + '" oninput="checkPasswordInline(this, \'btn-'+id+'\')"><button class="action-btn" id="btn-'+id+'" style="display:none;" onclick="this.closest(\'.candle-card\').remove();">' + (currentLang === "FA" ? "حذف کامل شمع" : "Delete Candle") + '</button></div>'; 
-                grid.appendChild(card); 
-            } 
-        }  function openOrderForm() { 
+        function candleDays(card) { var e = card.getAttribute('data-expires'); if (e) return Math.max(0, Math.ceil((+e - Date.now()) / 86400000)); return +card.getAttribute('data-days'); }
+        function candleTimerText(card) { var lbl = dictionary[currentLang]; var n = candleDays(card); if (typeof n === 'number' && currentLang === "FA") n = n.toLocaleString('fa-IR'); return lbl.remaining + ' ' + n + ' ' + lbl.daysUnit; }
+        var CANDLE_FLAME = '<svg viewBox="0 0 40 68"><path d="M20 1C23 14 36 26 36 46C36 59 29 67 20 67C11 67 4 59 4 46C4 26 17 14 20 1Z" fill="url(#fo)"/><ellipse cx="20" cy="58" rx="9" ry="7" fill="url(#fb)"/><path d="M20 22C22 31 29 37 29 49C29 58 25 64 20 64C15 64 11 58 11 49C11 37 18 31 20 22Z" fill="url(#fi)"/></svg>';
+        function candleBurn(card) { var e = +card.getAttribute('data-expires'), d = +card.getAttribute('data-total'); if (!e || !d) return 0; return Math.min(1, Math.max(0, 1 - ((e - Date.now()) / 86400000) / d)); }
+        function updateBurn(card) { var c = card.querySelector('.candle-container'); if (c) c.style.setProperty('--burn', candleBurn(card).toFixed(3)); }
+        function createCandleDOM(id, name, size, when, sample, total, flower) {
+            var grid = document.getElementById('shrineGrid'); if (!grid) return;
+            if (flower !== 'white' && flower !== 'red') flower = '';
+size = 'large';
+            var card = document.createElement('div'); card.className = 'candle-card'; card.id = id;
+            if (sample) card.setAttribute('data-days', when); else { card.setAttribute('data-expires', String(when)); if (total) card.setAttribute('data-total', String(total)); }
+            card.innerHTML = '<div class="candle-container ' + size + '-candle' + (flower ? ' has-flowers' : '') + '"><div class="candle-glow"></div><div class="flame">' + CANDLE_FLAME + '</div><div class="c-wick"></div><div class="c-top"></div><div class="candle-wax"></div>' + (flower ? '<div class="candle-flowers"><img src="/rose-' + flower + '.webp" alt="" loading="lazy"></div>' : '') + '</div><div class="name-tag"></div><div class="timer-tag"></div>';
+            var fl = card.querySelector('.flame'); fl.style.animationDuration = (0.7 + Math.random() * 0.6).toFixed(2) + 's'; fl.style.animationDelay = (-Math.random()).toFixed(2) + 's';
+            card.querySelector('.name-tag').textContent = name;
+            card.querySelector('.timer-tag').textContent = candleTimerText(card);
+            updateBurn(card);
+            grid.appendChild(card);
+        }
+        // شمع‌های خودِ سایت: وقتی هیچ شمع واقعی روشن نیست نمایش داده می‌شوند؛ روزهایشان مثل شمع‌های واقعی کم می‌شود و پس از پایان دوباره از اول شروع می‌شود
+        var SAMPLE_REF = Date.UTC(2026, 11, 13, 3, 11);
+        var SAMPLES = [['سایه جلیلوند', 'red', 365, 321], ['کوروش جلیلوند', 'white', 365, 46], ['فیروز نادری', 'white', 7, 6], ['سیمین عشایر', 'red', 40, 34]];
+        function showSamples() {
+            var now = Date.now(), D = 86400000, el = Math.max(0, now - SAMPLE_REF);
+            SAMPLES.forEach(function(s, i) {
+                var T = s[2] * D, left = s[3] * D, rem = left - el;
+                if (rem <= 0) rem = T - ((el - left) % T);
+                createCandleDOM('sample-card-' + (i + 1), s[0], 'large', now + rem, false, s[2], s[1]);
+            });
+        }
+        function openOrderFormRaw() { 
             var c = document.getElementById('modalContainer'); if(!c) return; activeDiscount = 0;
-            if (currentLang === "FA") { c.innerHTML = '<div class="js-modal"><div class="js-modal-content"><h2 style="color: var(--gold); margin-bottom: 15px; text-align: center;">روشن کردن شمع جدید</h2><form onsubmit="processPayPalPayment(event)"><div class="js-form-group" style="text-align:right;"><label>نام متوفی:</label><input type="text" id="deceasedName" required placeholder="مثال: زنده یاد علی محمدی"></div><div class="js-form-group" style="text-align:right;"><label>اندازه شمع:</label><select id="candleSize" onchange="updateLivePrice(this.value)"><option value="small">کوچک</option><option value="medium" selected>متوسط</option><option value="large">بزرگ</option></select></div><div class="js-form-group" style="text-align:right;"><label>مدت زمان:</label><select id="duration" onchange="updateLivePrice(document.getElementById(\'candleSize\').value)"><option value="7">۷ روز (یک هفته)</option><option value="40">۴۰ روز</option><option value="365">۳۶۵ روز (یک سال)</option></select></div><div class="js-form-group" style="text-align:right;"><label>کد تخفیف خادم:</label><input type="text" id="promoCode" placeholder="کد تخفیف را وارد کنید" oninput="applyPromoCodeInline(this.value)"></div><div class="js-price" id="calculatedPrice">هزینه نهایی: $12</div><div class="js-buttons"><button type="submit" style="background-color: #0070ba; display: flex; align-items: center; justify-content: center; gap: 8px; color: white; border-radius: 6px; font-weight: bold; border: none; padding: 12px; cursor: pointer; width: 100%;">🔒 پرداخت امن با PayPal</button><button type="button" style="background-color: #e53e3e; color: white; border-radius: 6px; font-weight: bold; border: none; padding: 12px; cursor: pointer; width: 100%; margin-top: 5px;" onclick="document.getElementById(\'modalContainer\').innerHTML=\'\';">انصراف</button></div></form></div></div>'; } 
-            else { c.innerHTML = '<div class="js-modal"><div class="js-modal-content"><h2 style="color: var(--gold); margin-bottom: 15px; text-align: center;">Light a New Candle</h2><form onsubmit="processPayPalPayment(event)"><div class="js-form-group" style="text-align:left;"><label>Deceased Name:</label><input type="text" id="deceasedName" required placeholder="e.g., In Memory of John Doe"></div><div class="js-form-group" style="text-align:left;"><label>Candle Size:</label><select id="candleSize" onchange="updateLivePrice(this.value)"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></div><div class="js-form-group" style="text-align:left;"><label>Duration:</label><select id="duration" onchange="updateLivePrice(document.getElementById(\'candleSize\').value)"><option value="7">7 Days (1 Week)</option><option value="40">40 Days</option><option value="365">365 Days (1 Year)</option></select></div><div class="js-form-group" style="text-align:left;"><label>Promo Code:</label><input type="text" id="promoCode" placeholder="Enter promo code" oninput="applyPromoCodeInline(this.value)"></div><div class="js-price" id="calculatedPrice">Total Cost: $12</div><div class="js-buttons"><button type="submit" style="background-color: #0070ba; display: flex; align-items: center; justify-content: center; gap: 8px; color: white; border-radius: 6px; font-weight: bold; border: none; padding: 12px; cursor: pointer; width: 100%;">🔒 Secure Pay with PayPal</button><button type="button" style="background-color: #e53e3e; color: white; border-radius: 6px; font-weight: bold; border: none; padding: 12px; cursor: pointer; width: 100%; margin-top: 5px;" onclick="document.getElementById(\'modalContainer\').innerHTML=\'\';">Cancel</button></div></form></div></div>'; }
+            if (currentLang === "FA") { c.innerHTML = '<div class="js-modal"><div class="js-modal-content"><h2 style="color: var(--gold); margin-bottom: 15px; text-align: center;">روشن کردن شمع جدید</h2><form onsubmit="return false;"><div class="js-form-group" style="text-align:right;"><label>نام متوفی:</label><input type="text" id="deceasedName" required placeholder="مثال: زنده یاد علی محمدی"></div><input type="hidden" id="candleSize" value="large"><div class="js-form-group" style="text-align:right;"><label>مدت زمان:</label><select id="duration" onchange="updateLivePrice(\'large\')"><option value="7">۷ روز (یک هفته)</option><option value="40">۴۰ روز</option><option value="365">۳۶۵ روز (یک سال)</option></select></div><div class="js-form-group" style="text-align:right;"><label>تزئین شمع:</label><select id="candleFlower"><option value="white" selected>رز سفید</option><option value="red">رز سرخ</option><option value="none">بدون گل</option></select></div><div class="js-form-group" style="text-align:right;"><label>کد تخفیف خادم:</label><input type="text" id="promoCode" placeholder="کد تخفیف را وارد کنید" oninput="applyPromoCodeInline(this.value)"><div id="promoStatus" style="font-size:0.8rem;margin-top:6px;min-height:1.2em;"></div></div><div class="js-price" id="calculatedPrice">هزینه نهایی: $2 CAD</div><div style="font-size: 0.78rem; text-align: center; margin: 4px 0 8px;"><a href="/terms.html" target="_blank" style="color: #d4af37;">با پرداخت، قوانین و سیاست بازگشت وجه را می‌پذیرید</a></div><div class="js-buttons"><div id="paypalBox"></div><button type="button" id="freeBtn" style="display:none; background-color: #2f855a; color: white; border-radius: 6px; font-weight: bold; border: none; padding: 12px; cursor: pointer; width: 100%;" onclick="submitFree()">🕯️ روشن کردن شمع (رایگان)</button><div id="payMsg" style="color:#fc8181; font-size:0.85rem; min-height:1.3em; text-align:center; margin:4px 0;"></div><button type="button" style="background-color: #e53e3e; color: white; border-radius: 6px; font-weight: bold; border: none; padding: 12px; cursor: pointer; width: 100%; margin-top: 5px;" onclick="document.getElementById(\'modalContainer\').innerHTML=\'\';">انصراف</button></div></form></div></div>'; } 
+            else { c.innerHTML = '<div class="js-modal"><div class="js-modal-content"><h2 style="color: var(--gold); margin-bottom: 15px; text-align: center;">Light a New Candle</h2><form onsubmit="return false;"><div class="js-form-group" style="text-align:left;"><label>Deceased Name:</label><input type="text" id="deceasedName" required placeholder="e.g., In Memory of John Doe"></div><input type="hidden" id="candleSize" value="large"><div class="js-form-group" style="text-align:left;"><label>Duration:</label><select id="duration" onchange="updateLivePrice(\'large\')"><option value="7">7 Days (1 Week)</option><option value="40">40 Days</option><option value="365">365 Days (1 Year)</option></select></div><div class="js-form-group" style="text-align:left;"><label>Decoration:</label><select id="candleFlower"><option value="white" selected>White roses</option><option value="red">Red roses</option><option value="none">No flowers</option></select></div><div class="js-form-group" style="text-align:left;"><label>Promo Code:</label><input type="text" id="promoCode" placeholder="Enter promo code" oninput="applyPromoCodeInline(this.value)"><div id="promoStatus" style="font-size:0.8rem;margin-top:6px;min-height:1.2em;"></div></div><div class="js-price" id="calculatedPrice">Total Cost: $2 CAD</div><div style="font-size: 0.78rem; text-align: center; margin: 4px 0 8px;"><a href="/terms.html#en" target="_blank" style="color: #d4af37;">By paying, you accept the Terms and Refund Policy</a></div><div class="js-buttons"><div id="paypalBox"></div><button type="button" id="freeBtn" style="display:none; background-color: #2f855a; color: white; border-radius: 6px; font-weight: bold; border: none; padding: 12px; cursor: pointer; width: 100%;" onclick="submitFree()">🕯️ Light the candle (free)</button><div id="payMsg" style="color:#fc8181; font-size:0.85rem; min-height:1.3em; text-align:center; margin:4px 0;"></div><button type="button" style="background-color: #e53e3e; color: white; border-radius: 6px; font-weight: bold; border: none; padding: 12px; cursor: pointer; width: 100%; margin-top: 5px;" onclick="document.getElementById(\'modalContainer\').innerHTML=\'\';">Cancel</button></div></form></div></div>'; }
         }
-        function updateLivePrice(size) { 
-            var duration = document.getElementById('duration').value; var basePrice = 12; 
-            if (duration === "7") { if (size === "small") basePrice = 10; else if (size === "medium") basePrice = 12; else if (size === "large") basePrice = 15; } 
-            else if (duration === "40") { if (size === "small") basePrice = 20; else if (size === "medium") basePrice = 24; else if (size === "large") basePrice = 29; } 
-            else if (duration === "365") { if (size === "small") basePrice = 90; else if (size === "medium") basePrice = 105; else if (size === "large") basePrice = 150; }
-            var finalPrice = Math.round(basePrice * (1 - activeDiscount));
-            document.getElementById('calculatedPrice').innerText = currentLang === "FA" ? 'هزینه نهایی: $' + finalPrice : 'Total Cost: $' + finalPrice; 
+
+                function updateLivePrice(size) { 
+            var duration = document.getElementById('duration').value; var basePrice = 2; 
+            if (duration === "7") basePrice = 2;
+            else if (duration === "40") basePrice = 3;
+            else if (duration === "365") basePrice = 15;
+            var finalPrice = Math.round(basePrice * (100 - effectivePct())) / 100; setTimeout(function(){ syncPayUI(finalPrice); promoNote(); }, 0);
+            var shown = Number.isInteger(finalPrice) ? String(finalPrice) : finalPrice.toFixed(2);
+            document.getElementById('calculatedPrice').innerText = currentLang === "FA" ? 'هزینه نهایی: \u2066$' + shown + ' CAD\u2069' : 'Total Cost: $' + shown + ' CAD'; 
         }
+        function openOrderForm() { activeDiscountPct = 0; paypalRendered = false; openOrderFormRaw(); refreshPrice(); }
+        function refreshPrice() { var el = document.getElementById('candleSize'); if (el) updateLivePrice(el.value); }
+        var FAMODE = function() { return currentLang === "FA"; };
+        function setPayMsg(t) { var el = document.getElementById('payMsg'); if (el) el.innerText = t || ''; }
+        function setPromoStatus(text, ok) { var el = document.getElementById('promoStatus'); if (el) { el.innerText = text; el.style.color = ok ? '#48bb78' : '#ff5c5c'; el.style.fontWeight = ok ? 'normal' : 'bold'; el.style.fontSize = ok ? '0.8rem' : '0.92rem'; } }
+        function postJSON(url, body) { return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function(r) { return r.json().catch(function() { return {}; }); }); }
+        var promoTimer = null, promoSeq = 0;
         function applyPromoCodeInline(code) {
-            var h = hashDJB2(code.trim().toUpperCase());
-            if (h === 2038706342) { activeDiscount = 1.0; }
-            else if (h === 1317540263) { activeDiscount = 0.5; }
-            else { activeDiscount = 0; }
-            updateLivePrice(document.getElementById('candleSize').value);
+            clearTimeout(promoTimer); activeDiscountPct = 0; activeMaxDays = null; setPromoStatus('', true); refreshPrice();
+            var c = code.trim(); if (c.length < 6) return; var seq = ++promoSeq;
+            promoTimer = setTimeout(function() {
+                postJSON('/api/promo/check', { code: c }).then(function(d) {
+                    if (seq !== promoSeq) return;
+                    if (d.valid) { activeDiscountPct = d.discount; activeMaxDays = d.maxDays || null; }
+                    else if (d.reason === 'used') setPromoStatus(FAMODE() ? '❌ این کد قبلاً استفاده شده است.' : '❌ This code has already been used.', false);
+                    else setPromoStatus(FAMODE() ? '❌ کد نامعتبر است.' : '❌ Invalid code.', false);
+                    refreshPrice();
+                }).catch(function() { setPromoStatus(FAMODE() ? '⚠️ اتصال به سرور برقرار نشد.' : '⚠️ Could not reach the server.', false); });
+            }, 400);
         }
-        function processPayPalPayment(event) { 
-            event.preventDefault(); var name = document.getElementById('deceasedName').value; var size = document.getElementById('candleSize').value; var duration = document.getElementById('duration').value; var priceText = document.getElementById('calculatedPrice').innerText;
-            if (activeDiscount === 1.0) {
-                if (currentLang === "FA") { alert("🔒 مجوز خادم فعال شد:\n\nشمع یادبود به نیت زنده یاد " + name + " بدون نیاز به تراکنش مالی و با تخفیف ۱۰۰٪ روشن شد."); }
-                else { alert("🔒 Custodian Authorization Approved:\n\nMemorial candle has been lit for '" + name + "' for $0 with 100% discount."); }
-            } else {
-                if (currentLang === "FA") { alert("🔒 اتصال به درگاه امن PayPal (info.saghakhaneh@gmail.com):\n\nتراکنش با موفقیت تأیید شد.\n" + priceText + "\nشماره ارجاع تراکنش پی‌پال: " + Math.floor(10000000 + Math.random() * 90000000) + "\nشمع یادبود زنده یاد " + name + " روشن شد."); } 
-                else { alert("🔒 Redirecting to Secure PayPal Gateway (info.saghakhaneh@gmail.com):\n\nTransaction approved successfully.\n" + priceText + "\nPayPal Reference ID: " + Math.floor(10000000 + Math.random() * 90000000) + "\nMemorial candle has been lit for '" + name + "'."); }
-            }
-            createCandleDOM('c-' + Date.now(), name, size, duration); document.getElementById('modalContainer').innerHTML = ''; 
+        function effectivePct() { var d = +document.getElementById('duration').value; return (activeMaxDays && d > activeMaxDays) ? 0 : activeDiscountPct; }
+        function maxDaysMsg(fa, n) {
+            n = n || activeMaxDays || 40;
+            if (fa) return 'این تخفیف فقط برای شمع ' + (n === 7 ? '۷ روزه' : n.toLocaleString('fa-IR') + ' روزه یا کوتاه‌تر') + ' معتبر است.';
+            return n === 7 ? 'This discount is valid only for 7-day candles.' : 'This discount is valid only for candles of ' + n + ' days or less.';
         }
-        function checkPasswordInline(i, b) { var btn = document.getElementById(b); if (btn) { if (i.value === "Jalil40") btn.style.display = "block"; else btn.style.display = "none"; } }
+        function promoNote() {
+            if (activeDiscountPct <= 0) return; var d = +document.getElementById('duration').value, fa = FAMODE();
+            if (activeMaxDays && d > activeMaxDays) setPromoStatus('⚠️ ' + maxDaysMsg(fa), false);
+            else setPromoStatus(fa ? '✅ کد تخفیف معتبر است.' : '✅ Valid code.', true);
+        }
+        function orderPayload() { return { name: document.getElementById('deceasedName').value, size: document.getElementById('candleSize').value, days: document.getElementById('duration').value, flower: (document.getElementById('candleFlower') || {}).value || 'none', code: (activeDiscountPct > 0 && effectivePct() === 0) ? '' : document.getElementById('promoCode').value }; }
+        function nameOk() { return document.getElementById('deceasedName').value.trim().length > 0; }
+        function errText(code) {
+            var fa = FAMODE();
+            if (code === 'code_duration') return maxDaysMsg(fa);
+            if (code === 'invalid_code') return fa ? 'کد تخفیف معتبر نیست یا قبلاً استفاده شده است.' : 'The promo code is invalid or already used.';
+            if (code === 'rate_limited') return fa ? 'تلاش‌های زیاد؛ کمی بعد دوباره امتحان کنید.' : 'Too many attempts; please try again shortly.';
+            return fa ? 'خطایی رخ داد. لطفاً دوباره تلاش کنید. اگر وجهی کسر شده با ما تماس بگیرید.' : 'Something went wrong. Please try again. If you were charged, contact us.';
+        }
+        function finishCandle(c) {
+            document.querySelectorAll('[id^="sample-card"]').forEach(function(x) { x.remove(); });
+            createCandleDOM('c-' + c.id, c.name, c.size, c.expires, false, c.days, c.flower);
+            document.getElementById('modalContainer').innerHTML = '';
+            alert(FAMODE() ? '🕯️ شمع یادبود به نیت ' + c.name + ' روشن شد.' : '🕯️ A memorial candle has been lit for ' + c.name + '.');
+        }
+        function submitFree() {
+            if (!nameOk()) { setPayMsg(FAMODE() ? 'نام متوفی را وارد کنید.' : 'Please enter the name.'); return; }
+            setPayMsg('...'); postJSON('/api/order/create', orderPayload()).then(function(d) { if (d.done && d.candle) finishCandle(d.candle); else setPayMsg(errText(d.error)); }).catch(function() { setPayMsg(errText()); });
+        }
+        function syncPayUI(price) {
+            var free = document.getElementById('freeBtn'), box = document.getElementById('paypalBox'); if (!free || !box) return;
+            if (price <= 0) { free.style.display = 'block'; box.style.display = 'none'; }
+            else { free.style.display = 'none'; box.style.display = 'block'; renderPayPalButtons(); }
+        }
+        function loadPayPalSdk(cb) {
+            if (window.paypal) return cb();
+            if (!paypalCfg || !paypalCfg.clientId) { setPayMsg(FAMODE() ? 'درگاه پرداخت هنوز تنظیم نشده است.' : 'Payment is not configured yet.'); paypalRendered = false; return; }
+            var s = document.createElement('script'); s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(paypalCfg.clientId) + '&currency=' + encodeURIComponent(paypalCfg.currency || 'USD') + '&components=buttons' + (paypalCfg.locale ? '&locale=' + encodeURIComponent(paypalCfg.locale) : '');
+            s.onload = cb; s.onerror = function() { setPayMsg(FAMODE() ? 'بارگذاری PayPal ممکن نشد.' : 'Could not load PayPal.'); paypalRendered = false; }; document.head.appendChild(s);
+        }
+        function renderPayPalButtons() {
+            if (paypalRendered) return; paypalRendered = true;
+            loadPayPalSdk(function() {
+                if (!document.getElementById('paypalBox')) return;
+                paypal.Buttons({
+                    style: { layout: 'vertical', shape: 'rect', label: 'pay' },
+                    onClick: function(data, actions) { if (!nameOk()) { setPayMsg(FAMODE() ? 'نام متوفی را وارد کنید.' : 'Please enter the name.'); return actions.reject(); } setPayMsg(''); return actions.resolve(); },
+                    createOrder: function() { return postJSON('/api/order/create', orderPayload()).then(function(d) { if (!d.orderID) throw new Error(d.error || 'create'); return d.orderID; }); },
+                    onApprove: function(data) { return postJSON('/api/order/capture', { orderID: data.orderID }).then(function(d) { if (d.candle) finishCandle(d.candle); else setPayMsg(errText(d.error)); }); },
+                    onError: function(err) { setPayMsg(errText(err && err.message)); }
+                }).render('#paypalBox');
+            });
+        }
+        var marqueeLevel = 4; var MARQUEE_SPEEDS = [25, 40, 55, 70, 85, 100, 120, 145, 175, 210];
+        function applyMarqueeSpeed() {
+            var inner = document.getElementById('jsMarqueeInner'); if (!inner) return; var box = inner.parentNode;
+            var bw = box.clientWidth; if (!bw) return;
+            document.querySelectorAll('.marquee-text-block').forEach(function(b) { b.style.minWidth = bw + 'px'; });
+            var dist = inner.scrollWidth / 2; if (!dist) return;
+            var sp = MARQUEE_SPEEDS[Math.min(10, Math.max(1, marqueeLevel)) - 1];
+            var dur = Math.max(5, dist / sp).toFixed(1) + 's';
+            if (inner.style.animationDuration !== dur) inner.style.animationDuration = dur;
+        }
+        function applyMarquee() { var t = dictionary[currentLang].marquee; document.getElementById('jsMarqueeText').innerText = t; document.getElementById('jsMarqueeTextClone').innerText = t; applyMarqueeSpeed(); }
+        function renderCandles(list) {
+            document.querySelectorAll('.candle-card').forEach(function(x) { x.remove(); });
+            if (list && list.length) { list.forEach(function(c, i) { createCandleDOM('c-' + i, c.name, c.size, c.expires, false, c.days, c.flower); }); }
+            else if (SHOW_SAMPLES_WHEN_EMPTY) showSamples();
+        }
+        var lastMarquee = null;
+        function loadState(first) {
+            return fetch('/api/state', { cache: 'no-store' }).then(function(r) { return r.json(); }).then(function(d) {
+                paypalCfg = d.paypal || null;
+                if (d.marqueeSpeed) { marqueeLevel = d.marqueeSpeed; applyMarqueeSpeed(); }
+                var mk = JSON.stringify(d.marquee || {});
+                if (d.marquee && mk !== lastMarquee) { lastMarquee = mk; if (d.marquee.FA) dictionary.FA.marquee = d.marquee.FA; if (d.marquee.EN) dictionary.EN.marquee = d.marquee.EN; applyMarquee(); }
+                renderCandles(d.candles);
+            }).catch(function() { if (first && SHOW_SAMPLES_WHEN_EMPTY) showSamples(); });
+        }
+        window.onload = function() {
+            initClockAndCalendar();
+            loadState(true);
+            applyMarqueeSpeed();
+            if (window.ResizeObserver) { var ro = new ResizeObserver(applyMarqueeSpeed); ro.observe(document.getElementById('jsMarqueeInner')); ro.observe(document.getElementById('jsMarqueeInner').parentNode); }
+            window.addEventListener('resize', applyMarqueeSpeed);
+            setInterval(refreshCandleLanguages, 60000);
+            setInterval(function() { loadState(false); }, 300000);
+            document.addEventListener('visibilitychange', function() { if (!document.hidden) loadState(false); });
+        };
     </script>
 </body>
 </html>
