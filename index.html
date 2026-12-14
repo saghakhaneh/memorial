@@ -229,12 +229,13 @@ size = 'large';
         function refreshPrice() { var el = document.getElementById('candleSize'); if (el) updateLivePrice(el.value); }
         var FAMODE = function() { return currentLang === "FA"; };
         function setPayMsg(t) { var el = document.getElementById('payMsg'); if (el) el.innerText = t || ''; }
-               function applyPromoCodeInline(code) {
+                       function applyPromoCodeInline(code) {
             clearTimeout(promoTimer); activeDiscountPct = 0; activeMaxDays = null; setPromoStatus('', true); refreshPrice();
             var c = code.trim();
             if (c === '1234') {
-                activeDiscountPct = 50; // درصد تخفیف تست (مثلا 50 درصد)
+                activeDiscountPct = 100; // برای تست رایگان شدن، روی 100 قرار گرفت (می‌توانید 50 بگذارید)
                 refreshPrice();
+                promoNote();
                 return;
             }
             if (c.length < 6) return; var seq = ++promoSeq;
@@ -248,6 +249,7 @@ size = 'large';
                 }).catch(function() { setPromoStatus(FAMODE() ? '⚠️ اتصال به سرور برقرار نشد.' : '⚠️ Could not reach the server.', false); });
             }, 400);
         }
+
 
         function orderPayload() { return { name: document.getElementById('deceasedName').value, size: document.getElementById('candleSize').value, days: document.getElementById('duration').value, flower: (document.getElementById('candleFlower') || {}).value || 'none', code: (activeDiscountPct > 0 && effectivePct() === 0) ? '' : document.getElementById('promoCode').value }; }
         function nameOk() { return document.getElementById('deceasedName').value.trim().length > 0; }
